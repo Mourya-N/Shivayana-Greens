@@ -1,32 +1,59 @@
-# React + TypeScript + Vite
+# SHIVAYANA GREENS — Farm-to-Kitchen Microgreens
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Web application for **Shivayana Greens**, a Bangalore-based microgreens cultivator supplying cafes, restaurants, hotels, chefs, and commercial kitchens.
 
-Currently, two official plugins are available:
+## Business & Catalog Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Brand:** SHIVAYANA GREENS (`FARM-TO-KITCHEN MICROGREENS`)
+- **Service Area:** Bangalore, India
+- **FSSAI Reg. No.:** `21226178000947`
+- **Phone / WhatsApp:** `+91 70266 38395`
+- **Email:** `shivayanagreens@gmail.com`
 
-## React Compiler
+### Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **11-Variety Microgreens Catalog:** Searchable and filterable by flavor profile (`White Radish`, `Purple Radish (Sango)`, `Yellow Mustard`, `Sunflower Shoots`, `Pea Shoots`, `Fenugreek (Methi)`, `Turnip`, `Kohlrabi (Purple)`, `Brown Millet`, `Red Amaranthus`, `Chef’s Signature Mix`), with 100g punnet and 250g bulk pricing in ₹.
+- **HoReCa Wholesale Rate Card & Terms:** Full pricing table and commercial terms (500g standard MOQ with kitchen trial orders welcome, 5% off > 1 kg, 10% off + complimentary delivery > 3 kg, 8-day advance confirmation, 12-hour harvest-to-dispatch, 7–10 day chilled shelf life, 4-hour quality reporting).
+- **Wholesale Inquiry Cart & Dispatch:** Persistent inquiry cart with live weight, MOQ, and volume-discount calculations, plus validated wholesale quote form with direct WhatsApp and email dispatch.
+- **Bespoke Cultivation & Growing Process:** Dedicated sections for custom cultivation, chef applications, and the 6-step farm-to-kitchen workflow.
 
-## Expanding the Oxlint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- React 19 + TypeScript
+- Vite 8
+- Tailwind CSS v4
+- Framer Motion
+- Lucide React
+- React Router v7
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Run linter
+npm run lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Project Structure
+
+```text
+src/
+├── components/   # Navbar, Hero, BrandStory, ProductCatalog, InquiryCart, ContactSection, Footer, etc.
+├── data/         # Official businessInfo.ts and products.ts
+├── hooks/        # useInquiryCart.ts
+├── pages/        # Home, Products, ProductDetails, WholesaleInquiry
+└── utils/        # pricing.ts, validation.ts, whatsapp.ts
+public/
+├── images/       # Editorial and product photography
+├── favicon.svg
+├── robots.txt
+└── sitemap.xml
+```
