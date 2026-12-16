@@ -38,7 +38,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <img
           src={product.image}
           alt={`${product.name} microgreens — ${product.flavorProfile}`}
+          width={800}
+          height={600}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute top-3 left-3">
@@ -105,7 +108,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <button
             type="button"
             onClick={() => onViewDetails(product)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#153D2B]/20 bg-white px-4 py-2.5 text-xs font-semibold text-[#153D2B] hover:bg-[#F1F8F0] transition-colors cursor-pointer"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[#153D2B]/20 bg-white px-4 py-2.5 text-xs font-semibold text-[#153D2B] hover:bg-[#F1F8F0] transition-colors cursor-pointer"
           >
             <Eye className="h-3.5 w-3.5" />
             View Details
@@ -114,7 +117,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <button
             type="button"
             onClick={handleAdd}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#153D2B] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#286B45] transition-colors cursor-pointer"
+            className="flex-1 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#153D2B] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#286B45] transition-colors cursor-pointer"
           >
             {justAdded ? (
               <>

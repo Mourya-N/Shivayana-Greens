@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -33,11 +33,14 @@ export const InquiryCart: React.FC<InquiryCartProps> = ({
   onRemoveItem,
   onClearCart,
 }) => {
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     if (isOpen) {
+      closeBtnRef.current?.focus();
       window.addEventListener('keydown', onKeyDown);
       document.body.style.overflow = 'hidden';
     }
@@ -82,10 +85,11 @@ export const InquiryCart: React.FC<InquiryCartProps> = ({
                 </h2>
               </div>
               <button
+                ref={closeBtnRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close inquiry cart"
-                className="rounded-full p-2 text-[#202820]/70 hover:bg-[#F1F8F0] hover:text-[#153D2B] cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#202820]/70 hover:bg-[#F1F8F0] hover:text-[#153D2B] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -128,14 +132,17 @@ export const InquiryCart: React.FC<InquiryCartProps> = ({
                         )}
                         {pricing.totalGrams <= 1000 && (
                           <p className="text-[#286B45] mt-1">
-                            Add {pricing.gramsToTier1}g more for 5% volume discount (above
-                            1 kg).
+                            {pricing.totalGrams === 1000
+                              ? 'Exceed 1 kg (add at least 100g) for 5% volume discount.'
+                              : `Add ${pricing.gramsToTier1}g+ more to exceed 1 kg for 5% volume discount.`}
                           </p>
                         )}
                         {pricing.totalGrams > 1000 && pricing.totalGrams <= 3000 && (
                           <p className="text-[#286B45] mt-1">
-                            5% volume discount applied! Add {pricing.gramsToTier2}g more
-                            for 10% off + complimentary delivery (above 3 kg).
+                            5% volume discount applied!{' '}
+                            {pricing.totalGrams === 3000
+                              ? 'Exceed 3 kg (add at least 100g) for 10% off + complimentary delivery.'
+                              : `Add ${pricing.gramsToTier2}g+ more to exceed 3 kg for 10% off + complimentary delivery.`}
                           </p>
                         )}
                         {pricing.totalGrams > 3000 && (
@@ -178,7 +185,7 @@ export const InquiryCart: React.FC<InquiryCartProps> = ({
                         </div>
 
                         <div className="mt-3 flex items-center justify-between">
-                          <div className="inline-flex items-center gap-2 rounded-full border border-[#153D2B]/15 px-2 py-0.5">
+                          <div className="inline-flex items-center gap-1 rounded-full border border-[#153D2B]/15 px-1.5 py-0.5">
                             <button
                               type="button"
                               onClick={() =>
@@ -188,12 +195,12 @@ export const InquiryCart: React.FC<InquiryCartProps> = ({
                                   item.quantity - 1
                                 )
                               }
-                              aria-label="Decrease quantity"
-                              className="p-1 text-[#153D2B] cursor-pointer"
+                              aria-label={`Decrease ${item.name} quantity`}
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#153D2B] hover:bg-[#F1F8F0] cursor-pointer"
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </button>
-                            <span className="min-w-5 text-center text-xs font-bold text-[#153D2B]">
+                            <span className="min-w-6 text-center text-xs font-bold text-[#153D2B]">
                               {item.quantity}
                             </span>
                             <button
@@ -205,8 +212,8 @@ export const InquiryCart: React.FC<InquiryCartProps> = ({
                                   item.quantity + 1
                                 )
                               }
-                              aria-label="Increase quantity"
-                              className="p-1 text-[#153D2B] cursor-pointer"
+                              aria-label={`Increase ${item.name} quantity`}
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#153D2B] hover:bg-[#F1F8F0] cursor-pointer"
                             >
                               <Plus className="h-3.5 w-3.5" />
                             </button>

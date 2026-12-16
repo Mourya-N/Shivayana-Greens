@@ -4,11 +4,40 @@ import { type MicrogreenProduct } from '../data/products';
 
 const STORAGE_KEY = 'shivayana_greens_inquiry_cart_v1';
 
+function isValidCartItem(item: unknown): item is CartItem {
+  if (!item || typeof item !== 'object') return false;
+  const candidate = item as Record<string, unknown>;
+  return (
+    typeof candidate.productId === 'string' &&
+    candidate.productId.length > 0 &&
+    typeof candidate.name === 'string' &&
+    candidate.name.length > 0 &&
+    (candidate.packSize === '100g' || candidate.packSize === '250g') &&
+    typeof candidate.unitPrice === 'number' &&
+    Number.isFinite(candidate.unitPrice) &&
+    candidate.unitPrice > 0 &&
+    typeof candidate.quantity === 'number' &&
+    Number.isInteger(candidate.quantity) &&
+    candidate.quantity > 0 &&
+    typeof candidate.image === 'string'
+  );
+}
+
+export function parseStoredCart(raw: string | null): CartItem[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(isValidCartItem);
+  } catch {
+    return [];
+  }
+}
+
 export function useInquiryCart() {
   const [items, setItems] = useState<CartItem[]>(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? (JSON.parse(raw) as CartItem[]) : [];
+      return parseStoredCart(localStorage.getItem(STORAGE_KEY));
     } catch {
       return [];
     }
@@ -26,6 +55,7 @@ export function useInquiryCart() {
 
   const addItem = useCallback(
     (product: MicrogreenProduct, packSize: PackSize, quantity = 1) => {
+      const safeQty = Math.max(1, Math.floor(Number.isFinite(quantity) ? quantity : 1));
       const unitPrice =
         packSize === '100g' ? product.punnet100gPrice : product.bulk250gPrice;
 
@@ -37,7 +67,7 @@ export function useInquiryCart() {
           const next = [...prev];
           next[existingIdx] = {
             ...next[existingIdx],
-            quantity: next[existingIdx].quantity + quantity,
+            quantity: next[existingIdx].quantity + safeQty,
           };
           return next;
         }
@@ -48,7 +78,7 @@ export function useInquiryCart() {
             name: product.name,
             packSize,
             unitPrice,
-            quantity,
+            quantity: safeQty,
             image: product.image,
           },
         ];
@@ -60,7 +90,8 @@ export function useInquiryCart() {
 
   const updateQuantity = useCallback(
     (productId: string, packSize: PackSize, quantity: number) => {
-      if (quantity <= 0) {
+      const safeQty = Number.isFinite(quantity) ? Math.floor(quantity) : 0;
+      if (safeQty <= 0) {
         setItems((prev) =>
           prev.filter(
             (item) => !(item.productId === productId && item.packSize === packSize)
@@ -71,7 +102,7 @@ export function useInquiryCart() {
       setItems((prev) =>
         prev.map((item) =>
           item.productId === productId && item.packSize === packSize
-            ? { ...item, quantity }
+            ? { ...item, quantity: safeQty }
             : item
         )
       );

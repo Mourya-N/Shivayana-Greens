@@ -13,10 +13,10 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   const isLightText = variant === 'light';
 
   return (
-    <div className="inline-flex items-center gap-3 select-none">
+    <div className="inline-flex items-center gap-2.5 sm:gap-3 select-none">
       <svg
         viewBox="0 0 64 64"
-        className="h-11 w-11 shrink-0 rounded-xl shadow-sm ring-1 ring-black/10"
+        className="h-9 w-9 sm:h-11 sm:w-11 shrink-0 rounded-xl shadow-sm ring-1 ring-black/10"
         fill="none"
         aria-hidden="true"
       >
@@ -58,7 +58,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
       <div className="flex flex-col leading-none">
         <span
-          className={`font-display text-lg sm:text-xl font-bold tracking-[0.06em] ${
+          className={`font-display text-[15px] sm:text-xl font-bold tracking-[0.04em] sm:tracking-[0.06em] whitespace-nowrap ${
             isLightText ? 'text-white' : 'text-[#153D2B]'
           }`}
         >
@@ -66,7 +66,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         </span>
         {!compact && (
           <span
-            className={`mt-1 text-[10px] font-semibold tracking-[0.22em] uppercase ${
+            className={`mt-1 text-[8.5px] sm:text-[10px] font-semibold tracking-[0.13em] sm:tracking-[0.22em] uppercase whitespace-nowrap ${
               isLightText ? 'text-[#DDF2E3]' : 'text-[#286B45]'
             }`}
           >

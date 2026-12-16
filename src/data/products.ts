@@ -32,7 +32,7 @@ export const PRODUCTS: MicrogreenProduct[] = [
     visualAccent: 'Vibrant pink stems & crisp green leaves',
     stemColor: '#E18A9A',
     culinaryPairings: ['Fine dining plating', 'Cold appetizers', 'Artisan sandwiches'],
-    image: '/images/products/white-radish.jpg',
+    image: '/images/products/white-radish.webp',
   },
   {
     id: 'purple-radish-sango',
@@ -46,7 +46,7 @@ export const PRODUCTS: MicrogreenProduct[] = [
     visualAccent: 'Deep violet leaves & rich purple stems',
     stemColor: '#6D3B6E',
     culinaryPairings: ['Gourmet garnishes', 'Crudo & tartare', 'Tasting menus'],
-    image: '/images/products/purple-radish-sango.jpg',
+    image: '/images/products/purple-radish-sango.webp',
   },
   {
     id: 'yellow-mustard',
@@ -60,7 +60,7 @@ export const PRODUCTS: MicrogreenProduct[] = [
     visualAccent: 'Bright chartreuse leaves & crisp pale stems',
     stemColor: '#98B44B',
     culinaryPairings: ['Grilled meats', 'Sushi & sashimi', 'Asian fusion plates'],
-    image: '/images/products/yellow-mustard.jpg',
+    image: '/images/products/yellow-mustard.webp',
   },
   {
     id: 'sunflower-shoots',
@@ -74,7 +74,7 @@ export const PRODUCTS: MicrogreenProduct[] = [
     visualAccent: 'Broad vibrant green leaves & thick succulent stems',
     stemColor: '#5B9A5D',
     culinaryPairings: ['Gourmet salads', 'Restaurant wraps', 'Grain bowls'],
-    image: '/images/products/sunflower-shoots.jpg',
+    image: '/images/products/sunflower-shoots.webp',
   },
   {
     id: 'pea-shoots',
@@ -88,7 +88,7 @@ export const PRODUCTS: MicrogreenProduct[] = [
     visualAccent: 'Graceful curling tendrils & sweet emerald leaves',
     stemColor: '#68A86B',
     culinaryPairings: ['Fine dining garnishes', 'Soups & risottos', 'Seafood plates'],
-    image: '/images/products/pea-shoots.jpg',
+    image: '/images/products/pea-shoots.webp',
   },
   {
     id: 'fenugreek-methi',
@@ -102,7 +102,7 @@ export const PRODUCTS: MicrogreenProduct[] = [
     visualAccent: 'Delicate oval emerald leaves & slender stems',
     stemColor: '#286B45',
     culinaryPairings: ['Modern Indian cuisine', 'Curries & kebabs', 'Spiced flatbreads'],
-    image: '/images/products/fenugreek-methi.jpg',
+    image: '/images/products/fenugreek-methi.webp',
   },
   {
     id: 'turnip',
@@ -116,7 +116,7 @@ export const PRODUCTS: MicrogreenProduct[] = [
     visualAccent: 'Tender bright green leaves & fine delicate stems',
     stemColor: '#7DB275',
     culinaryPairings: ['Delicate plating', 'Roasted vegetables', 'Herb salads'],
-    image: '/images/products/turnip.jpg',
+    image: '/images/products/turnip.webp',
   },
   {
     id: 'kohlrabi-purple',
@@ -130,7 +130,7 @@ export const PRODUCTS: MicrogreenProduct[] = [
     visualAccent: 'Striking purple stems & crisp blue-green leaves',
     stemColor: '#8B4A7C',
     culinaryPairings: ['Slaws & salads', 'Gourmet burgers', 'Savory tarts'],
-    image: '/images/products/kohlrabi-purple.jpg',
+    image: '/images/products/kohlrabi-purple.webp',
   },
   {
     id: 'brown-millet',
@@ -144,7 +144,7 @@ export const PRODUCTS: MicrogreenProduct[] = [
     visualAccent: 'Fine-textured upright blades for architectural height',
     stemColor: '#8C7355',
     culinaryPairings: ['Architectural plating', 'Broths & bowls', 'Contemporary plates'],
-    image: '/images/products/brown-millet.jpg',
+    image: '/images/products/brown-millet.webp',
   },
   {
     id: 'red-amaranthus',
@@ -158,7 +158,7 @@ export const PRODUCTS: MicrogreenProduct[] = [
     visualAccent: 'Vibrant magenta-red stems & ruby-tinted tender leaves',
     stemColor: '#B8335A',
     culinaryPairings: ['Desserts & patisserie', 'Fine dining plating', 'Cheese & charcuterie'],
-    image: '/images/products/red-amaranthus.jpg',
+    image: '/images/products/red-amaranthus.webp',
   },
   {
     id: 'chefs-signature-mix',
@@ -172,7 +172,7 @@ export const PRODUCTS: MicrogreenProduct[] = [
     visualAccent: 'Balanced multi-color blend of greens, purples & pinks',
     stemColor: '#153D2B',
     culinaryPairings: ['All-purpose garnish', 'Signature salads', 'Banquet plating'],
-    image: '/images/products/chefs-signature-mix.jpg',
+    image: '/images/products/chefs-signature-mix.webp',
   },
 ];
 

@@ -40,19 +40,19 @@ export const WholesalePricing: React.FC<WholesalePricingProps> = ({
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-[#153D2B] text-white text-xs sm:text-sm">
-                  <th scope="col" className="py-4 px-5 font-semibold">
+                  <th scope="col" className="py-3.5 px-3 sm:py-4 sm:px-5 font-semibold">
                     Microgreen Variety
                   </th>
-                  <th scope="col" className="py-4 px-5 font-semibold hidden md:table-cell">
+                  <th scope="col" className="py-3.5 px-3 sm:py-4 sm:px-5 font-semibold hidden md:table-cell">
                     Flavor &amp; Culinary Profile
                   </th>
-                  <th scope="col" className="py-4 px-5 font-semibold text-right">
-                    100g Punnet (₹)
+                  <th scope="col" className="py-3.5 px-2.5 sm:py-4 sm:px-5 font-semibold text-right whitespace-nowrap">
+                    100g (₹)
                   </th>
-                  <th scope="col" className="py-4 px-5 font-semibold text-right">
-                    Bulk (₹ / 250g)
+                  <th scope="col" className="py-3.5 px-2.5 sm:py-4 sm:px-5 font-semibold text-right whitespace-nowrap">
+                    250g (₹)
                   </th>
-                  <th scope="col" className="py-4 px-5 font-semibold text-right">
+                  <th scope="col" className="py-3.5 px-3 sm:py-4 sm:px-5 font-semibold text-right">
                     Inquiry
                   </th>
                 </tr>
@@ -67,7 +67,7 @@ export const WholesalePricing: React.FC<WholesalePricingProps> = ({
                         : 'bg-white hover:bg-[#DDF2E3]/30 transition-colors'
                     }
                   >
-                    <td className="py-4 px-5">
+                    <td className="py-3.5 px-3 sm:py-4 sm:px-5">
                       <p className="font-semibold text-[#153D2B]">{product.name}</p>
                       <p className="mt-1 text-xs text-[#202820]/70 md:hidden">
                         {product.flavorProfile}
@@ -76,20 +76,21 @@ export const WholesalePricing: React.FC<WholesalePricingProps> = ({
                     <td className="py-4 px-5 text-[#202820]/80 hidden md:table-cell max-w-md">
                       {product.flavorProfile}
                     </td>
-                    <td className="py-4 px-5 text-right font-semibold text-[#153D2B] whitespace-nowrap">
+                    <td className="py-3.5 px-2.5 sm:py-4 sm:px-5 text-right font-semibold text-[#153D2B] whitespace-nowrap">
                       {formatINR(product.punnet100gPrice)}
                     </td>
-                    <td className="py-4 px-5 text-right font-semibold text-[#153D2B] whitespace-nowrap">
+                    <td className="py-3.5 px-2.5 sm:py-4 sm:px-5 text-right font-semibold text-[#153D2B] whitespace-nowrap">
                       {formatINR(product.bulk250gPrice)}
                     </td>
-                    <td className="py-4 px-5 text-right whitespace-nowrap">
+                    <td className="py-3.5 px-3 sm:py-4 sm:px-5 text-right whitespace-nowrap">
                       <button
                         type="button"
                         onClick={() => onAddToInquiry(product, '250g', 1)}
-                        className="inline-flex items-center gap-1 rounded-full bg-[#DDF2E3] px-3.5 py-1.5 text-xs font-semibold text-[#153D2B] hover:bg-[#153D2B] hover:text-white transition-colors cursor-pointer"
+                        className="inline-flex min-h-[38px] items-center gap-1 rounded-full bg-[#DDF2E3] px-3 sm:px-3.5 py-1.5 text-xs font-semibold text-[#153D2B] hover:bg-[#153D2B] hover:text-white transition-colors cursor-pointer"
                       >
                         <Plus className="h-3.5 w-3.5" />
-                        Add 250g
+                        <span className="hidden sm:inline">Add 250g</span>
+                        <span className="sm:hidden">Add</span>
                       </button>
                     </td>
                   </tr>

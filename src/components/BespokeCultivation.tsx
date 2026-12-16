@@ -29,9 +29,12 @@ export const BespokeCultivation: React.FC<BespokeCultivationProps> = ({
           >
             <div className="relative rounded-3xl overflow-hidden shadow-xl ring-1 ring-[#153D2B]/10 bg-white">
               <img
-                src="/images/bespoke-cultivation.jpg"
+                src="/images/bespoke-cultivation.webp"
                 alt="Controlled-environment nursery trays cultivating specialty purple kohlrabi and magenta amaranthus microgreens"
+                width={1152}
+                height={864}
                 loading="lazy"
+                decoding="async"
                 className="w-full aspect-[4/3] object-cover"
               />
             </div>

@@ -85,17 +85,23 @@ export const ChefSection: React.FC<ChefSectionProps> = ({ onRequestBespoke }) =>
           >
             <div className="rounded-3xl overflow-hidden shadow-lg ring-1 ring-[#153D2B]/10 sm:translate-y-4">
               <img
-                src="/images/chef-plating.jpg"
+                src="/images/chef-plating.webp"
                 alt="Chef plating fine dining dish with precision tweezers and fresh purple radish microgreens"
+                width={1152}
+                height={864}
                 loading="lazy"
+                decoding="async"
                 className="w-full aspect-[4/3] sm:aspect-[3/4] object-cover"
               />
             </div>
             <div className="rounded-3xl overflow-hidden shadow-lg ring-1 ring-[#153D2B]/10 sm:-translate-y-4">
               <img
-                src="/images/culinary-showcase.jpg"
+                src="/images/culinary-showcase.webp"
                 alt="Overhead showcase of sushi, sourdough tartine, modern Indian starter, and gourmet salad garnished with microgreens"
+                width={1152}
+                height={864}
                 loading="lazy"
+                decoding="async"
                 className="w-full aspect-[4/3] sm:aspect-[3/4] object-cover"
               />
             </div>

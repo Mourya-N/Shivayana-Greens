@@ -10,13 +10,17 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-[92vh] pt-24 pb-16 sm:pt-28 sm:pb-24 flex items-center overflow-hidden bg-[#153D2B]"
+      className="relative min-h-[88vh] sm:min-h-[92vh] pt-24 pb-14 sm:pt-28 sm:pb-24 flex items-center overflow-hidden bg-[#153D2B]"
     >
       {/* Full-bleed background photography */}
       <div className="absolute inset-0">
         <img
-          src="/images/hero-microgreens.jpg"
+          src="/images/hero-microgreens.webp"
           alt="Freshly cultivated microgreens with morning sunlight and water droplets at Shivayana Greens Bangalore"
+          width={1344}
+          height={756}
+          loading="eager"
+          decoding="sync"
           className="h-full w-full object-cover object-center scale-105 opacity-75"
           fetchPriority="high"
         />
@@ -46,7 +50,7 @@ export const Hero: React.FC = () => {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-6 font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-white leading-[1.05]"
+            className="mt-5 sm:mt-6 font-display text-[2.2rem] sm:text-6xl lg:text-7xl font-semibold tracking-tight text-white leading-[1.08] sm:leading-[1.05]"
           >
             Freshness, Grown for Your Kitchen.
           </motion.h1>
@@ -66,12 +70,12 @@ export const Hero: React.FC = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="mt-9 flex flex-wrap items-center gap-4"
+            className="mt-8 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4"
           >
             <button
               type="button"
               onClick={() => scrollToSection('our-greens')}
-              className="inline-flex items-center gap-2 rounded-full bg-[#DDF2E3] px-7 py-3.5 text-sm sm:text-base font-semibold text-[#153D2B] shadow-lg hover:bg-white transition-colors cursor-pointer"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#DDF2E3] px-7 py-3.5 text-sm sm:text-base font-semibold text-[#153D2B] shadow-lg hover:bg-white transition-colors cursor-pointer"
             >
               Explore Our Greens
               <ArrowRight className="h-4 w-4" />
@@ -80,7 +84,7 @@ export const Hero: React.FC = () => {
             <button
               type="button"
               onClick={() => scrollToSection('contact')}
-              className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 backdrop-blur-sm px-7 py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 backdrop-blur-sm px-7 py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
             >
               Partner With Us
             </button>

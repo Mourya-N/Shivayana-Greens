@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   Phone,
   Mail,
@@ -59,40 +59,37 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     additionalRequirements: '',
   });
 
+  const [bespokeOverride, setBespokeOverride] = useState<boolean | null>(null);
   const [errors, setErrors] = useState<FormErrors>({});
   const [preparedInquiry, setPreparedInquiry] = useState<{
     whatsappUrl: string;
     mailtoUrl: string;
   } | null>(null);
 
-  useEffect(() => {
-    if (preselectBespoke) {
-      setForm((prev) => ({ ...prev, interestedInBespoke: true }));
-    }
-  }, [preselectBespoke]);
+  const effectiveBespoke =
+    bespokeOverride !== null ? bespokeOverride : preselectBespoke || form.interestedInBespoke;
 
-  useEffect(() => {
-    if (cartItems.length > 0) {
-      const summaryText = cartItems
-        .map((i) => `${i.name} (${i.packSize} × ${i.quantity})`)
-        .join(', ');
-      const weightText =
-        cartPricing.totalGrams >= 1000
-          ? `${(cartPricing.totalGrams / 1000).toFixed(2)} kg`
-          : `${cartPricing.totalGrams} g`;
+  const cartProductsSummary =
+    cartItems.length > 0
+      ? cartItems.map((i) => `${i.name} (${i.packSize} × ${i.quantity})`).join(', ')
+      : '';
+  const cartWeightSummary =
+    cartItems.length > 0
+      ? cartPricing.totalGrams >= 1000
+        ? `${(cartPricing.totalGrams / 1000).toFixed(2)} kg`
+        : `${cartPricing.totalGrams} g`
+      : '';
 
-      setForm((prev) => ({
-        ...prev,
-        requiredProducts: prev.requiredProducts || summaryText,
-        requiredQuantity: prev.requiredQuantity || weightText,
-      }));
-    }
-  }, [cartItems, cartPricing.totalGrams]);
+  const effectiveRequiredProducts = form.requiredProducts || cartProductsSummary;
+  const effectiveRequiredQuantity = form.requiredQuantity || cartWeightSummary;
 
   const handleChange = (
     field: keyof InquiryFormData,
     value: string | boolean
   ) => {
+    if (field === 'interestedInBespoke' && typeof value === 'boolean') {
+      setBespokeOverride(value);
+    }
     setForm((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
@@ -104,35 +101,42 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const validationErrors = validateInquiryForm(form);
+    const submissionData: InquiryFormData = {
+      ...form,
+      requiredProducts: effectiveRequiredProducts,
+      requiredQuantity: effectiveRequiredQuantity,
+      interestedInBespoke: effectiveBespoke,
+    };
+
+    const validationErrors = validateInquiryForm(submissionData);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
 
-    const whatsappUrl = buildWhatsAppOrderUrl(cartItems, cartPricing, form);
+    const whatsappUrl = buildWhatsAppOrderUrl(cartItems, cartPricing, submissionData);
     const emailBody = [
       `Wholesale Quote Request — ${BUSINESS_INFO.brandName}`,
-      `Name: ${form.fullName}`,
-      `Business: ${form.businessName} (${form.businessType})`,
-      `Phone: ${form.phone}`,
-      `Email: ${form.email}`,
-      `Required Products: ${form.requiredProducts}`,
-      `Required Quantity: ${form.requiredQuantity}`,
-      `Delivery Frequency: ${form.deliveryFrequency}`,
-      `Bespoke Cultivation Interest: ${form.interestedInBespoke ? 'Yes' : 'No'}`,
+      `Name: ${submissionData.fullName}`,
+      `Business: ${submissionData.businessName} (${submissionData.businessType})`,
+      `Phone: ${submissionData.phone}`,
+      `Email: ${submissionData.email}`,
+      `Required Products: ${submissionData.requiredProducts}`,
+      `Required Quantity: ${submissionData.requiredQuantity}`,
+      `Delivery Frequency: ${submissionData.deliveryFrequency}`,
+      `Bespoke Cultivation Interest: ${submissionData.interestedInBespoke ? 'Yes' : 'No'}`,
       cartItems.length > 0
         ? `Cart Estimate: ${formatINR(cartPricing.estimatedTotal)} (${cartPricing.totalGrams}g)`
         : '',
-      form.additionalRequirements
-        ? `Additional Notes: ${form.additionalRequirements}`
+      submissionData.additionalRequirements
+        ? `Additional Notes: ${submissionData.additionalRequirements}`
         : '',
     ]
       .filter(Boolean)
       .join('\n');
 
     const mailtoUrl = buildMailtoUrl(
-      `Wholesale Microgreens Inquiry — ${form.businessName}`,
+      `Wholesale Microgreens Inquiry — ${submissionData.businessName}`,
       emailBody
     );
 
@@ -413,7 +417,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <input
                       id="requiredProducts"
                       type="text"
-                      value={form.requiredProducts}
+                      value={effectiveRequiredProducts}
+                      aria-invalid={Boolean(errors.requiredProducts)}
                       onChange={(e) =>
                         handleChange('requiredProducts', e.target.value)
                       }
@@ -438,7 +443,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <input
                       id="requiredQuantity"
                       type="text"
-                      value={form.requiredQuantity}
+                      value={effectiveRequiredQuantity}
+                      aria-invalid={Boolean(errors.requiredQuantity)}
                       onChange={(e) =>
                         handleChange('requiredQuantity', e.target.value)
                       }
@@ -457,7 +463,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <label className="flex items-center gap-3 rounded-xl bg-[#F1F8F0] px-4 py-3 cursor-pointer">
                   <input
                     type="checkbox"
-                    checked={form.interestedInBespoke}
+                    checked={effectiveBespoke}
                     onChange={(e) =>
                       handleChange('interestedInBespoke', e.target.checked)
                     }

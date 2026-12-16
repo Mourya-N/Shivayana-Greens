@@ -4,6 +4,8 @@ import { Phone, Mail, MapPin, ShieldCheck } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { BUSINESS_INFO } from '../data/businessInfo';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#153D2B] text-[#FAF8F1] border-t border-white/10">
@@ -113,7 +115,7 @@ export const Footer: React.FC = () => {
 
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#DDF2E3]/70">
           <p>
-            © {new Date().getFullYear()} {BUSINESS_INFO.brandName}. All rights reserved.
+            © {CURRENT_YEAR} {BUSINESS_INFO.brandName}. All rights reserved.
           </p>
           <p>
             {BUSINESS_INFO.documentTitle} • Effective: {BUSINESS_INFO.effectiveDate}

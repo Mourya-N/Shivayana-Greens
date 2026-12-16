@@ -31,10 +31,6 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [location.pathname, location.hash]);
-
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     sectionId: string
@@ -65,7 +61,12 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-        <Link to="/" aria-label="Shivayana Greens Home" className="shrink-0">
+        <Link
+          to="/"
+          onClick={() => setMobileOpen(false)}
+          aria-label="Shivayana Greens Home"
+          className="shrink-0"
+        >
           <BrandLogo variant="dark" />
         </Link>
 
@@ -102,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
             type="button"
             onClick={onOpenCart}
             aria-label={`Open Wholesale Inquiry Cart (${cartCount} items)`}
-            className="relative inline-flex items-center gap-2 rounded-full border border-[#153D2B]/15 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#153D2B] shadow-xs hover:bg-[#F1F8F0] transition-colors cursor-pointer"
+            className="relative inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#153D2B]/15 bg-white px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#153D2B] shadow-xs hover:bg-[#F1F8F0] transition-colors cursor-pointer"
           >
             <ShoppingBag className="h-4 w-4 text-[#286B45]" />
             <span className="hidden sm:inline">Inquiry Cart</span>
@@ -126,8 +127,9 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#153D2B]/15 bg-white text-[#153D2B] hover:bg-[#F1F8F0] transition-colors cursor-pointer"
+            className="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#153D2B]/15 bg-white text-[#153D2B] hover:bg-[#F1F8F0] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -138,6 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-nav-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -159,7 +162,8 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
                   <Link
                     key={link.label}
                     to={link.target}
-                    className="rounded-xl px-4 py-2.5 text-sm font-medium text-[#202820] hover:bg-[#F1F8F0] hover:text-[#153D2B] transition-colors"
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-xl px-4 py-3 text-sm font-medium text-[#202820] hover:bg-[#F1F8F0] hover:text-[#153D2B] transition-colors"
                   >
                     {link.label}
                   </Link>

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shivayanagreens.com/sitemap.xml
+# Configure your verified production domain sitemap URL before publishing:
+# Sitemap: https://YOUR_DOMAIN/sitemap.xml

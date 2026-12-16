@@ -21,9 +21,12 @@ export const BrandStory: React.FC = () => {
           >
             <div className="relative rounded-3xl overflow-hidden shadow-xl ring-1 ring-[#153D2B]/10 bg-[#F1F8F0]">
               <img
-                src="/images/brand-story-harvest.jpg"
+                src="/images/brand-story-harvest.webp"
                 alt="Careful harvesting of fresh microgreens into breathable clamshell punnets in a hygienic controlled environment"
+                width={1152}
+                height={864}
                 loading="lazy"
+                decoding="async"
                 className="w-full aspect-[4/3] object-cover"
               />
             </div>

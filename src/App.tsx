@@ -1,12 +1,22 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { useInquiryCart } from './hooks/useInquiryCart';
 import { Navbar } from './components/Navbar';
 import { InquiryCart } from './components/InquiryCart';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
-import { ProductsPage } from './pages/Products';
-import { ProductDetailsPage } from './pages/ProductDetails';
-import { WholesaleInquiryPage } from './pages/WholesaleInquiry';
+
+const ProductsPage = lazy(() =>
+  import('./pages/Products').then((m) => ({ default: m.ProductsPage }))
+);
+const ProductDetailsPage = lazy(() =>
+  import('./pages/ProductDetails').then((m) => ({ default: m.ProductDetailsPage }))
+);
+const WholesaleInquiryPage = lazy(() =>
+  import('./pages/WholesaleInquiry').then((m) => ({
+    default: m.WholesaleInquiryPage,
+  }))
+);
 
 export function App() {
   const {
@@ -23,39 +33,47 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen flex flex-col bg-[#FAF8F1] text-[#202820]">
+      <div className="min-h-screen flex flex-col bg-[#FAF8F1] text-[#202820] overflow-x-clip">
         <Navbar
           cartCount={totalItemCount}
           onOpenCart={() => setIsCartOpen(true)}
         />
 
         <div className="flex-1">
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <Home
-                  cartItems={items}
-                  cartPricing={pricing}
-                  onAddToInquiry={addItem}
-                />
-              }
-            />
-            <Route
-              path="/products"
-              element={<ProductsPage onAddToInquiry={addItem} />}
-            />
-            <Route
-              path="/products/:slug"
-              element={<ProductDetailsPage onAddToInquiry={addItem} />}
-            />
-            <Route
-              path="/wholesale-inquiry"
-              element={
-                <WholesaleInquiryPage cartItems={items} cartPricing={pricing} />
-              }
-            />
-          </Routes>
+          <Suspense
+            fallback={
+              <div className="min-h-[60vh] flex items-center justify-center pt-24 text-sm font-medium text-[#286B45]">
+                Loading Shivayana Greens...
+              </div>
+            }
+          >
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <Home
+                    cartItems={items}
+                    cartPricing={pricing}
+                    onAddToInquiry={addItem}
+                  />
+                }
+              />
+              <Route
+                path="/products"
+                element={<ProductsPage onAddToInquiry={addItem} />}
+              />
+              <Route
+                path="/products/:slug"
+                element={<ProductDetailsPage onAddToInquiry={addItem} />}
+              />
+              <Route
+                path="/wholesale-inquiry"
+                element={
+                  <WholesaleInquiryPage cartItems={items} cartPricing={pricing} />
+                }
+              />
+            </Routes>
+          </Suspense>
         </div>
 
         <Footer />
