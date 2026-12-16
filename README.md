@@ -58,6 +58,11 @@ npm run test:e2e
 - `main`: Active developer branch
 - `production`: Production release branch
 
+## Remote Preview & Deployment Notes
+
+- `vite.config.ts` allows `.ngrok-free.dev` and `.ngrok.io` hosts for remote tunneling (`npm run preview` + `ngrok http 4173`).
+- Before deploying to production, replace the placeholder domain in `public/sitemap.xml` and `public/robots.txt` with your verified domain and configure SPA fallback rewrites to `/index.html`.
+
 ## Project Structure
 
 ```text
