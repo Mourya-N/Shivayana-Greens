@@ -14,8 +14,9 @@ Web application for **Shivayana Greens**, a Bangalore-based microgreens cultivat
 
 - **11-Variety Microgreens Catalog:** Searchable and filterable by flavor profile (`White Radish`, `Purple Radish (Sango)`, `Yellow Mustard`, `Sunflower Shoots`, `Pea Shoots`, `Fenugreek (Methi)`, `Turnip`, `Kohlrabi (Purple)`, `Brown Millet`, `Red Amaranthus`, `Chef’s Signature Mix`), with 100g punnet and 250g bulk pricing in ₹.
 - **HoReCa Wholesale Rate Card & Terms:** Full pricing table and commercial terms (500g standard MOQ with kitchen trial orders welcome, 5% off > 1 kg, 10% off + complimentary delivery > 3 kg, 8-day advance confirmation, 12-hour harvest-to-dispatch, 7–10 day chilled shelf life, 4-hour quality reporting).
-- **Wholesale Inquiry Cart & Dispatch:** Persistent inquiry cart with live weight, MOQ, and volume-discount calculations, plus validated wholesale quote form with direct WhatsApp and email dispatch.
+- **Wholesale Inquiry Cart & Dispatch:** Persistent `localStorage` inquiry cart with schema validation, live weight, MOQ, and volume-discount calculations, plus a validated wholesale quote form with direct WhatsApp and email dispatch.
 - **Bespoke Cultivation & Growing Process:** Dedicated sections for custom cultivation, chef applications, and the 6-step farm-to-kitchen workflow.
+- **Performance & Accessibility:** Optimized `.webp` editorial and product photography, lazy-loaded secondary routes, keyboard/Escape modal handling, and mobile-first responsive layouts verified across 320px–1920px viewports.
 
 ## Tech Stack
 
@@ -25,6 +26,7 @@ Web application for **Shivayana Greens**, a Bangalore-based microgreens cultivat
 - Framer Motion
 - Lucide React
 - React Router v7
+- Vitest + Playwright (Unit, E2E & Viewport QA)
 
 ## Getting Started
 
@@ -38,9 +40,23 @@ npm run dev
 # Build for production
 npm run build
 
+# Preview production build locally
+npm run preview
+
 # Run linter
 npm run lint
+
+# Run unit tests (pricing, cart persistence, validation, WhatsApp/email)
+npm test
+
+# Run real-browser Playwright E2E and 9-viewport responsive QA
+npm run test:e2e
 ```
+
+## Branch Workflow
+
+- `main`: Active developer branch
+- `production`: Production release branch
 
 ## Project Structure
 
@@ -48,11 +64,14 @@ npm run lint
 src/
 ├── components/   # Navbar, Hero, BrandStory, ProductCatalog, InquiryCart, ContactSection, Footer, etc.
 ├── data/         # Official businessInfo.ts and products.ts
-├── hooks/        # useInquiryCart.ts
-├── pages/        # Home, Products, ProductDetails, WholesaleInquiry
+├── hooks/        # useInquiryCart.ts (with localStorage validation)
+├── pages/        # Home, Products, ProductDetails, WholesaleInquiry (code-split)
 └── utils/        # pricing.ts, validation.ts, whatsapp.ts
+tests/
+├── unit/         # pricing.test.ts (Vitest)
+└── e2e/          # qa.spec.mjs (Playwright Chromium E2E & viewport suite)
 public/
-├── images/       # Editorial and product photography
+├── images/       # Optimized WebP editorial and product photography
 ├── favicon.svg
 ├── robots.txt
 └── sitemap.xml
