@@ -10,7 +10,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-[88vh] sm:min-h-[92vh] pt-24 pb-14 sm:pt-28 sm:pb-24 flex items-center overflow-hidden bg-[#153D2B]"
+      className="relative min-h-[100svh] pt-24 pb-14 sm:pt-28 sm:pb-20 flex items-center overflow-hidden bg-[#153D2B]"
     >
       {/* Full-bleed background photography */}
       <div className="absolute inset-0">

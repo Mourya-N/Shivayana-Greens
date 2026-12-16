@@ -13,10 +13,10 @@ const NAV_LINKS = [
   { label: 'Home', target: '/#hero', sectionId: 'hero' },
   { label: 'Our Greens', target: '/#our-greens', sectionId: 'our-greens' },
   { label: 'For Chefs', target: '/#for-chefs', sectionId: 'for-chefs' },
-  { label: 'Bespoke Cultivation', target: '/#bespoke', sectionId: 'bespoke' },
-  { label: 'Our Growing Process', target: '/#process', sectionId: 'process' },
+  { label: 'Bespoke', target: '/#bespoke', sectionId: 'bespoke' },
+  { label: 'Process', target: '/#process', sectionId: 'process' },
   { label: 'Contact', target: '/#contact', sectionId: 'contact' },
-  { label: 'Request Wholesale Quote', target: '/wholesale-inquiry', sectionId: '' },
+  { label: 'Wholesale Quote', target: '/wholesale-inquiry', sectionId: '' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
@@ -60,7 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
           : 'bg-[#FAF8F1]/85 backdrop-blur-sm border-b border-[#153D2B]/5 py-3.5'
       }`}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
@@ -73,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
         {/* Desktop Nav */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden xl:flex items-center gap-6 text-[13.5px] font-medium text-[#202820]"
+          className="hidden xl:flex items-center gap-4 2xl:gap-5 text-[13px] font-medium text-[#202820] whitespace-nowrap"
         >
           {NAV_LINKS.map((link) =>
             link.sectionId ? (
@@ -103,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
             type="button"
             onClick={onOpenCart}
             aria-label={`Open Wholesale Inquiry Cart (${cartCount} items)`}
-            className="relative inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#153D2B]/15 bg-white px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#153D2B] shadow-xs hover:bg-[#F1F8F0] transition-colors cursor-pointer"
+            className="relative inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#153D2B]/15 bg-white px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#153D2B] shadow-xs hover:bg-[#F1F8F0] transition-colors cursor-pointer whitespace-nowrap"
           >
             <ShoppingBag className="h-4 w-4 text-[#286B45]" />
             <span className="hidden sm:inline">Inquiry Cart</span>
@@ -117,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
           <a
             href="/#our-greens"
             onClick={(e) => handleNavClick(e, 'our-greens')}
-            className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-[#153D2B] px-4.5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-[#286B45] transition-colors"
+            className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-[#153D2B] px-4.5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-[#286B45] transition-colors whitespace-nowrap"
           >
             Explore Our Greens
             <ArrowRight className="h-3.5 w-3.5" />

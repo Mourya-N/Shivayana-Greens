@@ -150,7 +150,7 @@ async function run() {
     console.log('✓ Contact form validation and WhatsApp/Email dispatch verified');
 
     // Back/forward navigation
-    await page.getByRole('link', { name: 'Request Wholesale Quote' }).first().click();
+    await page.getByRole('link', { name: 'Wholesale Quote' }).first().click();
     await page.waitForURL('**/wholesale-inquiry');
     await page.goBack();
     await page.waitForURL(`${BASE_URL}/`);
