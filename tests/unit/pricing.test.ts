@@ -13,6 +13,11 @@ import {
   type InquiryFormData,
 } from '../../src/utils/whatsapp';
 import { validateInquiryForm } from '../../src/utils/validation';
+import {
+  escapeCsvCell,
+  buildOrdersCsv,
+  createOrderRecord,
+} from '../../src/utils/spreadsheet';
 
 const makeItem = (
   productId: string,
@@ -232,5 +237,41 @@ describe('WhatsApp, Email & Form Validation', () => {
       additionalRequirements: 'Morning delivery preferred',
     };
     expect(validateInquiryForm(validData)).toEqual({});
+  });
+});
+
+describe('Spreadsheet & CSV Export Safety', () => {
+  it('neutralizes CSV formula injection and escapes quotes', () => {
+    expect(escapeCsvCell('=SUM(A1:A2)')).toBe('"\'=SUM(A1:A2)"');
+    expect(escapeCsvCell('+91 98765')).toBe('"\'+91 98765"');
+    expect(escapeCsvCell('Chef "Aarav"')).toBe('"Chef ""Aarav"""');
+  });
+
+  it('builds UTF-8 BOM CSV with header and order row', () => {
+    const items = [makeItem('white-radish', '250g', 2)];
+    const summary = calculateOrderPricing(items);
+    const record = createOrderRecord(
+      {
+        fullName: 'Chef Riya',
+        businessName: 'Botanica Kitchen',
+        businessType: 'Fine Dining Restaurant',
+        phone: '9845012345',
+        email: 'riya@botanica.in',
+        requiredProducts: 'White Radish',
+        requiredQuantity: '500g',
+        deliveryFrequency: 'Weekly',
+        interestedInBespoke: false,
+        additionalRequirements: '',
+      },
+      items,
+      summary
+    );
+
+    const csv = buildOrdersCsv([record]);
+    expect(csv.startsWith('\uFEFF')).toBe(true);
+    expect(csv).toContain('"Order Ref"');
+    expect(csv).toContain('"Botanica Kitchen"');
+    expect(csv).toContain('"White Radish (250g x 2)"');
+    expect(csv).toContain('"600"');
   });
 });

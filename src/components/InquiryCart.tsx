@@ -13,6 +13,11 @@ import {
 } from 'lucide-react';
 import { type CartItem, type OrderPricingSummary, type PackSize, formatINR } from '../utils/pricing';
 import { buildWhatsAppOrderUrl } from '../utils/whatsapp';
+import {
+  createOrderRecord,
+  saveOrderRecord,
+  submitOrderToGoogleSheet,
+} from '../utils/spreadsheet';
 
 interface InquiryCartProps {
   isOpen: boolean;
@@ -51,6 +56,33 @@ export const InquiryCart: React.FC<InquiryCartProps> = ({
   }, [isOpen, onClose]);
 
   const whatsappUrl = buildWhatsAppOrderUrl(items, pricing);
+
+  const handleDirectWhatsAppClick = () => {
+    if (items.length === 0) return;
+    const weightLabel =
+      pricing.totalGrams >= 1000
+        ? `${(pricing.totalGrams / 1000).toFixed(2)} kg`
+        : `${pricing.totalGrams} g`;
+
+    const record = createOrderRecord(
+      {
+        fullName: 'Direct WhatsApp Cart',
+        businessName: 'WhatsApp Cart Inquiry',
+        businessType: 'Cart Quick Order',
+        phone: '',
+        email: '',
+        requiredProducts: '',
+        requiredQuantity: weightLabel,
+        deliveryFrequency: pricing.meetsStandardMoq ? 'Standard Order' : 'Trial Order',
+        interestedInBespoke: false,
+        additionalRequirements: 'Dispatched directly from Inquiry Cart via WhatsApp',
+      },
+      items,
+      pricing
+    );
+    saveOrderRecord(record);
+    void submitOrderToGoogleSheet(record);
+  };
 
   return (
     <AnimatePresence>
@@ -270,6 +302,7 @@ export const InquiryCart: React.FC<InquiryCartProps> = ({
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={handleDirectWhatsAppClick}
                     className="flex w-full items-center justify-center gap-2 rounded-full bg-[#153D2B] py-3 px-5 text-sm font-semibold text-white hover:bg-[#286B45] transition-colors"
                   >
                     <MessageCircle className="h-4 w-4" />

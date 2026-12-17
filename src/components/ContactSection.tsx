@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   AlertCircle,
+  FileSpreadsheet,
 } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/businessInfo';
 import { type CartItem, type OrderPricingSummary, formatINR } from '../utils/pricing';
@@ -17,6 +18,14 @@ import {
   buildMailtoUrl,
 } from '../utils/whatsapp';
 import { validateInquiryForm, type FormErrors } from '../utils/validation';
+import {
+  createOrderRecord,
+  saveOrderRecord,
+  getRecordedOrders,
+  downloadOrdersCsv,
+  submitOrderToGoogleSheet,
+  type OrderRecord,
+} from '../utils/spreadsheet';
 
 interface ContactSectionProps {
   cartItems: CartItem[];
@@ -61,9 +70,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   const [bespokeOverride, setBespokeOverride] = useState<boolean | null>(null);
   const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [recordedCount, setRecordedCount] = useState<number>(
+    () => getRecordedOrders().length
+  );
   const [preparedInquiry, setPreparedInquiry] = useState<{
     whatsappUrl: string;
     mailtoUrl: string;
+    record: OrderRecord;
+    sheetStatus: 'sent' | 'not_configured' | 'failed';
   } | null>(null);
 
   const effectiveBespoke =
@@ -99,8 +114,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const submissionData: InquiryFormData = {
       ...form,
       requiredProducts: effectiveRequiredProducts,
@@ -114,9 +131,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       return;
     }
 
+    setIsSubmitting(true);
+    const record = createOrderRecord(submissionData, cartItems, cartPricing);
+    const updatedRecords = saveOrderRecord(record);
+    setRecordedCount(updatedRecords.length);
+
+    const sheetStatus = await submitOrderToGoogleSheet(record);
+
     const whatsappUrl = buildWhatsAppOrderUrl(cartItems, cartPricing, submissionData);
     const emailBody = [
       `Wholesale Quote Request — ${BUSINESS_INFO.brandName}`,
+      `Reference: ${record.id}`,
       `Name: ${submissionData.fullName}`,
       `Business: ${submissionData.businessName} (${submissionData.businessType})`,
       `Phone: ${submissionData.phone}`,
@@ -140,7 +165,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       emailBody
     );
 
-    setPreparedInquiry({ whatsappUrl, mailtoUrl });
+    setPreparedInquiry({ whatsappUrl, mailtoUrl, record, sheetStatus });
+    setIsSubmitting(false);
   };
 
   return (
@@ -496,44 +522,75 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-[#153D2B] py-3.5 px-6 text-sm sm:text-base font-semibold text-white shadow-sm hover:bg-[#286B45] transition-colors cursor-pointer"
+                  disabled={isSubmitting}
+                  className="w-full rounded-full bg-[#153D2B] py-3.5 px-6 text-sm sm:text-base font-semibold text-white shadow-sm hover:bg-[#286B45] disabled:opacity-60 transition-colors cursor-pointer"
                 >
-                  Request a Wholesale Quote
+                  {isSubmitting ? 'Preparing Inquiry...' : 'Request a Wholesale Quote'}
                 </button>
 
-                {/* Honest, Functional Dispatch Panel (no fake backend claim) */}
+                {/* Honest, Functional Dispatch & Spreadsheet Export Panel */}
                 {preparedInquiry && (
                   <div className="rounded-2xl bg-[#DDF2E3] p-5 text-[#153D2B] ring-1 ring-[#286B45]/30 space-y-3">
                     <div className="flex items-start gap-2.5">
                       <CheckCircle2 className="h-5 w-5 text-[#286B45] shrink-0 mt-0.5" />
                       <div>
                         <p className="text-sm font-bold">
-                          Your Wholesale Inquiry Is Ready to Send
+                          Inquiry {preparedInquiry.record.id} Ready to Send
                         </p>
                         <p className="mt-1 text-xs text-[#153D2B]/85 leading-relaxed">
-                          Choose your preferred direct channel below to dispatch your
-                          formatted inquiry to Shivayana Greens:
+                          {preparedInquiry.sheetStatus === 'sent'
+                            ? 'Recorded to your connected Google Sheet. You can also dispatch via WhatsApp, Email, or download an Excel-ready CSV:'
+                            : 'Saved locally in this browser. Dispatch via WhatsApp or Email, or download an Excel-ready CSV spreadsheet:'}
                         </p>
                       </div>
                     </div>
-                    <div className="flex flex-col sm:flex-row gap-2.5">
+                    <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
                       <a
                         href={preparedInquiry.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#153D2B] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#286B45] transition-colors"
+                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#153D2B] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#286B45] transition-colors"
                       >
                         <MessageCircle className="h-4 w-4" />
                         Send via WhatsApp
                       </a>
                       <a
                         href={preparedInquiry.mailtoUrl}
-                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#153D2B] ring-1 ring-[#153D2B]/20 hover:bg-[#F1F8F0] transition-colors"
+                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#153D2B] ring-1 ring-[#153D2B]/20 hover:bg-[#F1F8F0] transition-colors"
                       >
                         <Mail className="h-4 w-4" />
                         Send via Email
                       </a>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadOrdersCsv(
+                            [preparedInquiry.record],
+                            `shivayana-order-${preparedInquiry.record.id}.csv`
+                          )
+                        }
+                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#153D2B] ring-1 ring-[#153D2B]/20 hover:bg-[#F1F8F0] transition-colors cursor-pointer"
+                      >
+                        <FileSpreadsheet className="h-4 w-4 text-[#286B45]" />
+                        Download Excel (.csv)
+                      </button>
                     </div>
+                  </div>
+                )}
+
+                {recordedCount > 0 && (
+                  <div className="flex items-center justify-between pt-1 text-xs text-[#202820]/70">
+                    <span>
+                      {recordedCount} inquiry {recordedCount === 1 ? 'record' : 'records'} saved in this browser
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => downloadOrdersCsv(getRecordedOrders())}
+                      className="inline-flex items-center gap-1.5 font-semibold text-[#286B45] hover:text-[#153D2B] underline cursor-pointer"
+                    >
+                      <FileSpreadsheet className="h-3.5 w-3.5" />
+                      Export All (.csv)
+                    </button>
                   </div>
                 )}
               </form>
