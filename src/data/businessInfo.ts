@@ -41,6 +41,11 @@ export const BUSINESS_INFO = {
   harvestToDispatchHours: 12,
   chilledShelfLifeDays: '7–10 days',
   qualityReportWindowHours: 4,
+  socialLinks: {
+    // Paste your official social profile URLs below once created:
+    instagram: '',
+    facebook: '',
+  },
 } as const;
 
 export const ADVANTAGES = [

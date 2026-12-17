@@ -23,6 +23,63 @@ export const Footer: React.FC = () => {
               <ShieldCheck className="h-3.5 w-3.5 text-[#68A86B]" />
               <span>FSSAI Reg. No.: {BUSINESS_INFO.fssaiRegNo}</span>
             </div>
+
+            {/* Social Links (configure URLs in src/data/businessInfo.ts) */}
+            <div className="flex items-center gap-3 pt-1">
+              {BUSINESS_INFO.socialLinks.instagram ? (
+                <a
+                  href={BUSINESS_INFO.socialLinks.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Shivayana Greens on Instagram"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#DDF2E3] hover:bg-[#68A86B] hover:text-[#153D2B] transition-colors"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                </a>
+              ) : (
+                <span
+                  role="img"
+                  aria-label="Instagram (link coming soon)"
+                  title="Instagram — add URL in src/data/businessInfo.ts"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#DDF2E3]/80"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                </span>
+              )}
+
+              {BUSINESS_INFO.socialLinks.facebook ? (
+                <a
+                  href={BUSINESS_INFO.socialLinks.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Shivayana Greens on Facebook"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#DDF2E3] hover:bg-[#68A86B] hover:text-[#153D2B] transition-colors"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  </svg>
+                </a>
+              ) : (
+                <span
+                  role="img"
+                  aria-label="Facebook (link coming soon)"
+                  title="Facebook — add URL in src/data/businessInfo.ts"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#DDF2E3]/80"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  </svg>
+                </span>
+              )}
+            </div>
           </div>
 
           {/* Product Navigation */}
