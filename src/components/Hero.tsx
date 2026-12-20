@@ -103,7 +103,7 @@ export const Hero: React.FC = () => {
             </div>
             <div className="flex items-center gap-2.5">
               <Leaf className="h-4 w-4 text-[#68A86B] shrink-0" />
-              <span>Harvested Within 12 Hours of Dispatch</span>
+              <span>Harvest to Order • Delivered Within 12 Hours of Harvest</span>
             </div>
             <div className="flex items-center gap-2.5">
               <Truck className="h-4 w-4 text-[#68A86B] shrink-0" />

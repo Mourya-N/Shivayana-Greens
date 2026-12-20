@@ -4,6 +4,7 @@ import { useInquiryCart } from './hooks/useInquiryCart';
 import { Navbar } from './components/Navbar';
 import { InquiryCart } from './components/InquiryCart';
 import { Footer } from './components/Footer';
+import { LogoIntroOverlay } from './components/LogoIntroOverlay';
 import { Home } from './pages/Home';
 
 const ProductsPage = lazy(() =>
@@ -16,6 +17,9 @@ const WholesaleInquiryPage = lazy(() =>
   import('./pages/WholesaleInquiry').then((m) => ({
     default: m.WholesaleInquiryPage,
   }))
+);
+const LogoRevealPage = lazy(() =>
+  import('./pages/LogoReveal').then((m) => ({ default: m.LogoRevealPage }))
 );
 
 export function App() {
@@ -34,6 +38,7 @@ export function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen flex flex-col bg-[#FAF8F1] text-[#202820] overflow-x-clip">
+        <LogoIntroOverlay />
         <Navbar
           cartCount={totalItemCount}
           onOpenCart={() => setIsCartOpen(true)}
@@ -72,6 +77,7 @@ export function App() {
                   <WholesaleInquiryPage cartItems={items} cartPricing={pricing} />
                 }
               />
+              <Route path="/logo-reveal" element={<LogoRevealPage />} />
             </Routes>
           </Suspense>
         </div>

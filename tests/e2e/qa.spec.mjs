@@ -57,33 +57,39 @@ async function run() {
     page.on('pageerror', (err) => pageErrors.push(err.message));
     page.on('requestfailed', (req) => {
       // Ignore external font/image network blocks if offline, track local failures
-      if (req.url().startsWith(BASE_URL)) {
+      if (req.url().startsWith(BASE_URL) && req.failure()?.errorText !== 'net::ERR_ABORTED') {
         failedRequests.push(`${req.url()} (${req.failure()?.errorText})`);
       }
     });
 
     // 1. Test all routes + direct reload
-    const routes = ['/', '/products', '/products/purple-radish-sango', '/wholesale-inquiry'];
+    const routes = ['/', '/products', '/products/purple-radish-sango', '/wholesale-inquiry', '/logo-reveal'];
     for (const route of routes) {
       await page.goto(`${BASE_URL}${route}`, { waitUntil: 'networkidle' });
+      const skipBtn = page.getByLabel('Skip intro');
+      if (await skipBtn.isVisible().catch(() => false)) {
+        await skipBtn.click();
+        await skipBtn.waitFor({ state: 'hidden' }).catch(() => {});
+      }
       await page.reload({ waitUntil: 'networkidle' });
       const bodyText = await page.locator('body').innerText();
       assert.ok(bodyText.trim().length > 50, `Route ${route} rendered empty body`);
     }
-    console.log('✓ All 4 routes + reload verified');
+    console.log('✓ All 5 routes + reload verified');
 
     // 2. Test homepage images & interactions
     await page.goto(BASE_URL, { waitUntil: 'networkidle' });
 
     // Scroll through page to trigger lazy images
     await page.evaluate(async () => {
-      for (let y = 0; y < document.body.scrollHeight; y += 600) {
+      for (let y = 0; y <= document.body.scrollHeight; y += 500) {
         window.scrollTo(0, y);
-        await new Promise((r) => setTimeout(r, 120));
+        await new Promise((r) => setTimeout(r, 150));
       }
       window.scrollTo(0, 0);
     });
-    await page.waitForTimeout(500);
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(600);
 
     const brokenImages = await page.evaluate(() => {
       return Array.from(document.querySelectorAll('img'))
@@ -148,6 +154,13 @@ async function run() {
     assert.ok(waHref?.startsWith('https://wa.me/917026638395?text='), 'Invalid WhatsApp URL');
     assert.ok(mailHref?.startsWith('mailto:shivayanagreens@gmail.com?subject='), 'Invalid mailto URL');
     console.log('✓ Contact form validation and WhatsApp/Email dispatch verified');
+
+    // Wholesale Price List modal open + Escape close
+    await page.getByRole('button', { name: /View Wholesale Price List/i }).click();
+    await page.getByRole('dialog', { name: /Wholesale Price List/i }).waitFor({ state: 'visible' });
+    await page.keyboard.press('Escape');
+    await page.getByRole('dialog', { name: /Wholesale Price List/i }).waitFor({ state: 'hidden' });
+    console.log('✓ Wholesale Price List modal open and Escape close verified');
 
     // Back/forward navigation
     await page.getByRole('link', { name: 'Wholesale Quote' }).first().click();

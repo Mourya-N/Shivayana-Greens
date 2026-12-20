@@ -1,7 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Droplets, Sprout, ThermometerSnowflake } from 'lucide-react';
-import { BUSINESS_INFO } from '../data/businessInfo';
+import { Sprout, Wind, Sparkles } from 'lucide-react';
+import { GROWING_PRINCIPLES } from '../data/businessInfo';
+
+const PRINCIPLE_ICONS = [Sprout, Wind, Sparkles];
 
 export const BrandStory: React.FC = () => {
   return (
@@ -34,10 +36,10 @@ export const BrandStory: React.FC = () => {
             {/* Subtle floating botanical card */}
             <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-[#153D2B]/10 max-w-xs">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#286B45]">
-                Cultivation Standard
+                Small-Batch Harvest
               </p>
               <p className="mt-1.5 text-sm font-medium text-[#153D2B] leading-snug">
-                Hygienic controlled-environment growing for Bangalore’s finest kitchens.
+                Grown in small, intentional batches and cut to order for peak vitality.
               </p>
             </div>
           </motion.div>
@@ -51,7 +53,7 @@ export const BrandStory: React.FC = () => {
             className="lg:col-span-6"
           >
             <span className="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#286B45]">
-              Our Philosophy
+              About Us
             </span>
             <h2 className="mt-3 font-display text-4xl sm:text-5xl font-semibold text-[#153D2B] leading-[1.1]">
               Small Greens. Extraordinary Flavors.
@@ -59,55 +61,43 @@ export const BrandStory: React.FC = () => {
 
             <div className="mt-6 space-y-4 text-base sm:text-lg text-[#202820]/85 leading-relaxed">
               <p>
-                At Shivayana Greens, we cultivate fresh microgreens in a hygienic,
-                controlled environment using non-GMO seeds and purified RO water. Our
-                greens are carefully harvested, thoughtfully packed, and delivered
-                through chilled cold-chain transportation to preserve their freshness and
-                crispness.
+                At Shivayana Greens, we grow nutrient-dense microgreens harvested at
+                peak vitality—bringing crisp texture, concentrated flavor, and everyday
+                wellness from our trays to your table.
               </p>
               <p>
-                We work with chefs and professional kitchens to provide fresh culinary
-                greens that bring flavor, texture, color, and creativity to every dish.
+                Microgreens are young, tender seedlings packed with natural color and
+                aroma. Because freshness fades fast after harvest, we grow in small,
+                intentional batches and cut to order rather than letting greens sit in
+                cold-chain transit for days. Whether you are plating a signature dish,
+                blending a morning bowl, or adding a bright finish to home-cooked meals,
+                a handful goes a long way.
               </p>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-[#153D2B]/10">
-              <div className="flex items-start gap-3">
-                <div className="rounded-xl bg-[#DDF2E3] p-2.5 text-[#153D2B]">
-                  <Sprout className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-[#153D2B]">Non-GMO Seeds</p>
-                  <p className="text-xs text-[#202820]/70 mt-0.5">
-                    Selected culinary cultivars
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="rounded-xl bg-[#DDF2E3] p-2.5 text-[#153D2B]">
-                  <Droplets className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-[#153D2B]">Purified RO Water</p>
-                  <p className="text-xs text-[#202820]/70 mt-0.5">
-                    Clean, controlled growing
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="rounded-xl bg-[#DDF2E3] p-2.5 text-[#153D2B]">
-                  <ThermometerSnowflake className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-[#153D2B]">
-                    {BUSINESS_INFO.chilledShelfLifeDays}
-                  </p>
-                  <p className="text-xs text-[#202820]/70 mt-0.5">
-                    Chilled shelf life
-                  </p>
-                </div>
+            <div className="mt-8 pt-7 border-t border-[#153D2B]/10">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#286B45]">
+                What guides how we grow
+              </p>
+              <div className="mt-4 space-y-3.5">
+                {GROWING_PRINCIPLES.map((item, idx) => {
+                  const Icon = PRINCIPLE_ICONS[idx % PRINCIPLE_ICONS.length];
+                  return (
+                    <div key={item.id} className="flex items-start gap-3">
+                      <div className="rounded-xl bg-[#DDF2E3] p-2.5 text-[#153D2B] shrink-0">
+                        <Icon className="h-4.5 w-4.5" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-[#153D2B]">
+                          {item.title}
+                        </p>
+                        <p className="text-xs sm:text-sm text-[#202820]/75 mt-0.5 leading-relaxed">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </motion.div>

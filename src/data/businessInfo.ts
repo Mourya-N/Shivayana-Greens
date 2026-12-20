@@ -48,6 +48,63 @@ export const BUSINESS_INFO = {
   },
 } as const;
 
+export const GROWING_PRINCIPLES = [
+  {
+    id: 'harvest-first',
+    title: 'Harvest-first freshness',
+    description:
+      'Cut close to delivery so leaves stay crisp, fragrant, and lively.',
+  },
+  {
+    id: 'clean-controlled',
+    title: 'Clean, controlled care',
+    description:
+      'Thoughtful substrate, water, and airflow management for consistent quality tray after tray.',
+  },
+  {
+    id: 'culinary-versatility',
+    title: 'Culinary versatility',
+    description:
+      'Varieties chosen to balance peppery heat, gentle sweetness, earthiness, and visual contrast.',
+  },
+] as const;
+
+export const PACKAGING_FORMATS = [
+  {
+    id: '50g-pack',
+    size: '50g Pack',
+    description:
+      'Ideal for individual households, daily meal prep, and first-time buyers.',
+  },
+  {
+    id: '100g-pack',
+    size: '100g Pack',
+    description:
+      'Suited for families, regular consumers, cafes, and culinary garnishes.',
+  },
+] as const;
+
+export const QUALITY_STANDARDS = [
+  {
+    id: 'clean-cultivation',
+    title: 'Clean Cultivation',
+    description:
+      'Grown in a controlled environment with strict hygiene protocols and zero synthetic pesticides.',
+  },
+  {
+    id: 'consistent-batch',
+    title: 'Consistent Batch Quality',
+    description:
+      'Uniform germination, dense canopy growth, and careful inspection before packing.',
+  },
+  {
+    id: 'harvest-to-dispatch',
+    title: 'Harvest-to-Dispatch Freshness',
+    description:
+      'Cut and packed close to delivery to retain crispness, natural color, and nutritional density.',
+  },
+] as const;
+
 export const ADVANTAGES = [
   {
     id: 'naturally-cultivated',
@@ -59,7 +116,7 @@ export const ADVANTAGES = [
     id: 'harvest-to-door',
     title: 'Harvest-to-Door Freshness',
     description:
-      'Harvested within 12 hours of dispatch for a 7–10 day chilled shelf life.',
+      'Harvest to order and delivered within 12 hours of harvest for a 7–10 day chilled shelf life.',
   },
   {
     id: 'thoughtful-packaging',
@@ -112,9 +169,9 @@ export const COMMERCIAL_TERMS: CommercialTerm[] = [
   {
     id: 'harvest-freshness',
     title: 'Harvest-to-Door Freshness',
-    highlight: 'Within 12 Hours',
+    highlight: 'Harvest to Order',
     description:
-      'Harvested within 12 hours of dispatch for a 7–10 day chilled shelf life.',
+      'Harvest to order and delivered within 12 hours of harvest for a 7–10 day chilled shelf life.',
   },
   {
     id: 'moq-trial',
@@ -170,7 +227,7 @@ export const GROWING_PROCESS_STEPS: ProcessStep[] = [
     stepNumber: '03',
     title: 'Careful Harvest',
     description:
-      'Harvested at peak culinary stage within 12 hours of dispatch for crispness and flavor.',
+      'Harvest to order at peak culinary stage and delivered within 12 hours of harvest for crispness and flavor.',
   },
   {
     stepNumber: '04',

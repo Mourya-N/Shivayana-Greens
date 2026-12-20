@@ -183,7 +183,7 @@ export const ProductDetailsPage: React.FC<ProductDetailsProps> = ({
 
             <p className="inline-flex items-center gap-2 text-xs text-[#202820]/70">
               <ThermometerSnowflake className="h-4 w-4 text-[#286B45]" />
-              Harvested within {BUSINESS_INFO.harvestToDispatchHours} hours of dispatch •{' '}
+              Harvest to order • Delivered within {BUSINESS_INFO.harvestToDispatchHours} hours of harvest •{' '}
               {BUSINESS_INFO.chilledShelfLifeDays} chilled shelf life
             </p>
           </div>
