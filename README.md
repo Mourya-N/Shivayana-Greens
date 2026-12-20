@@ -80,7 +80,7 @@ tests/
 └── e2e/          # qa.spec.mjs (Playwright Chromium E2E & viewport suite)
 public/
 ├── images/       # Optimized WebP editorial and product photography
-├── favicon.svg
+├── brand-logo.png
 ├── robots.txt
 └── sitemap.xml
 ```
