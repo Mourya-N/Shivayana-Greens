@@ -89,13 +89,8 @@ export const Footer: React.FC = () => {
             <ul className="mt-4 space-y-2.5 text-sm text-[#FAF8F1]/80">
               <li>
                 <a href="/#our-greens" className="hover:text-white transition-colors">
-                  All 11 Microgreen Varieties
+                  Our Microgreens
                 </a>
-              </li>
-              <li>
-                <Link to="/products" className="hover:text-white transition-colors">
-                  Full Product Catalog
-                </Link>
               </li>
               <li>
                 <a href="/#wholesale-pricing" className="hover:text-white transition-colors">
