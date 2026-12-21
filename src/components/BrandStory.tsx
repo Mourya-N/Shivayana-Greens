@@ -36,7 +36,7 @@ export const BrandStory: React.FC = () => {
             {/* Subtle floating botanical card */}
             <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-[#153D2B]/10 max-w-xs">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#286B45]">
-                Small-Batch Harvest
+                Harvest to Order
               </p>
               <p className="mt-1.5 text-sm font-medium text-[#153D2B] leading-snug">
                 Grown in small, intentional batches and cut to order for peak vitality.
