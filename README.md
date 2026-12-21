@@ -18,7 +18,7 @@ Web application for **Shivayana Greens**, a Bangalore-based microgreens cultivat
 - **About Us, Quality Standards & Packaging:** Harvest-to-order philosophy, quality & cultivation standards, and standardized 50g & 100g pack formats.
 - **Logo Formation Intro & Reveal Page:** 3.0-second cropped `720×720` brand animation (`public/logo-reveal.mp4`) on `#F1EDE3` with **SHIVAYANA GREENS** popping in at 1.25s, shown as an initial session intro overlay and replayable at `/logo-reveal`.
 - **Bespoke Cultivation & Growing Process:** Dedicated sections for custom cultivation, chef applications, and the 6-step farm-to-kitchen workflow.
-- **Performance & Accessibility:** Optimized `.webp` editorial and product photography, lazy-loaded secondary routes, keyboard/Escape modal handling, and mobile-first responsive layouts verified across 320px–1920px viewports.
+- **Performance & Accessibility:** Optimized `.webp` editorial and product photography (including dedicated Red Amaranthus and multi-variety Chef’s Signature Mix photography), smooth mobile hamburger menu navigation, lazy-loaded secondary routes, keyboard/Escape modal handling, and mobile-first responsive layouts verified across 320px–1920px viewports.
 
 ## Tech Stack
 
