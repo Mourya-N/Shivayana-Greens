@@ -38,17 +38,24 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
     if (!sectionId) return; // regular route link like /wholesale-inquiry
 
     e.preventDefault();
+    const wasMobileOpen = mobileOpen;
     setMobileOpen(false);
+
+    const scrollToTarget = () => {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    };
 
     if (location.pathname !== '/') {
       navigate('/');
-      setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        el?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
+      window.setTimeout(scrollToTarget, 280);
+    } else if (wasMobileOpen) {
+      window.setTimeout(scrollToTarget, 280);
     } else {
-      const el = document.getElementById(sectionId);
-      el?.scrollIntoView({ behavior: 'smooth' });
+      scrollToTarget();
     }
   };
 

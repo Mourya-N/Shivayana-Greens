@@ -188,7 +188,16 @@ async function run() {
         const menuBtn = page.getByLabel('Open navigation menu');
         await menuBtn.click();
         await page.locator('#mobile-nav-menu').waitFor({ state: 'visible' });
-        await page.getByLabel('Close navigation menu').click();
+        if (vp.width === 390) {
+          await page.locator('#mobile-nav-menu').getByRole('link', { name: 'Our Greens', exact: true }).click();
+          await page.locator('#mobile-nav-menu').waitFor({ state: 'hidden' });
+          await page.waitForTimeout(700);
+          const scrollY = await page.evaluate(() => window.scrollY);
+          assert.ok(scrollY > 300, `Expected mobile nav click to scroll to #our-greens, got scrollY=${scrollY}`);
+          await page.evaluate(() => window.scrollTo(0, 0));
+        } else {
+          await page.getByLabel('Close navigation menu').click();
+        }
       }
       console.log(`  ✓ PASS ${vp.name} (${vp.width}x${vp.height}) — no overflow (${overflow.scrollWidth} <= ${overflow.innerWidth})`);
     }
