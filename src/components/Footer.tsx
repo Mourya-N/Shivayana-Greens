@@ -15,9 +15,8 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-4 space-y-4">
             <BrandLogo variant="light" />
             <p className="text-sm text-[#DDF2E3]/85 leading-relaxed max-w-sm">
-              Cultivated in a hygienic, controlled environment using non-GMO seeds and
-              purified RO water. Fresh farm-to-kitchen microgreens for Bangalore’s
-              HoReCa kitchens.
+              Cultivated in a hygienic, controlled environment using non-GMO seeds.
+              Fresh farm-to-kitchen microgreens for Bangalore’s HoReCa kitchens.
             </p>
             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs text-[#DDF2E3]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#68A86B]" />

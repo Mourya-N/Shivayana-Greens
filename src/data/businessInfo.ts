@@ -29,7 +29,7 @@ export const BUSINESS_INFO = {
   serviceArea: 'Bangalore',
   serviceAreaFull: 'Bangalore, India',
   overviewStatement:
-    'Cultivated in a hygienic, controlled environment using non-GMO seeds and purified RO water. Packed in food-grade, breathable clamshell punnets and moved via cold chain delivery for peak crispness. We also offer dedicated bespoke cultivation tailored to your kitchen’s menu.',
+    'Cultivated in a hygienic, controlled environment using non-GMO seeds. Packed in food-grade, breathable clamshell punnets and moved via cold chain delivery for peak crispness. We also offer dedicated bespoke cultivation tailored to your kitchen’s menu.',
   moqGrams: 500,
   volumeDiscounts: {
     tier1ThresholdGrams: 1000,
@@ -110,7 +110,7 @@ export const ADVANTAGES = [
     id: 'naturally-cultivated',
     title: 'Naturally Cultivated',
     description:
-      'Hygienic controlled-environment cultivation using non-GMO seeds and purified RO water.',
+      'Hygienic controlled-environment cultivation using non-GMO seeds.',
   },
   {
     id: 'harvest-to-door',
@@ -221,7 +221,7 @@ export const GROWING_PROCESS_STEPS: ProcessStep[] = [
     stepNumber: '02',
     title: 'Controlled Cultivation',
     description:
-      'Grown indoors in a hygienic, controlled environment using purified RO water.',
+      'Grown indoors in a hygienic, controlled environment with thoughtful substrate, water, and airflow management.',
   },
   {
     stepNumber: '03',

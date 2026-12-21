@@ -99,7 +99,7 @@ export const Hero: React.FC = () => {
           >
             <div className="flex items-center gap-2.5">
               <ShieldCheck className="h-4 w-4 text-[#68A86B] shrink-0" />
-              <span>Non-GMO Seeds &amp; Purified RO Water</span>
+              <span>Non-GMO Seeds &amp; Controlled Care</span>
             </div>
             <div className="flex items-center gap-2.5">
               <Leaf className="h-4 w-4 text-[#68A86B] shrink-0" />
