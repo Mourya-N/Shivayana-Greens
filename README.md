@@ -13,8 +13,10 @@ Web application for **Shivayana Greens**, a Bangalore-based microgreens cultivat
 ### Features
 
 - **11-Variety Microgreens Catalog:** Searchable and filterable by flavor profile (`White Radish`, `Purple Radish (Sango)`, `Yellow Mustard`, `Sunflower Shoots`, `Pea Shoots`, `Fenugreek (Methi)`, `Turnip`, `Kohlrabi (Purple)`, `Brown Millet`, `Red Amaranthus`, `Chef’s Signature Mix`), with 100g punnet and 250g bulk pricing in ₹.
-- **HoReCa Wholesale Rate Card & Terms:** Full pricing table and commercial terms (500g standard MOQ with kitchen trial orders welcome, 5% off > 1 kg, 10% off + complimentary delivery > 3 kg, 8-day advance confirmation, 12-hour harvest-to-dispatch, 7–10 day chilled shelf life, 4-hour quality reporting).
+- **HoReCa Wholesale Rate Card & Terms:** Commercial & ordering terms displayed upfront with a **View Wholesale Price List** popup modal (responsive card layout on mobile, full rate table on desktop; 500g standard MOQ with kitchen trial orders welcome, 5% off > 1 kg, 10% off + complimentary delivery > 3 kg, 8-day advance confirmation, harvest to order & delivered within 12 hours of harvest, 7–10 day chilled shelf life, 4-hour quality reporting).
 - **Wholesale Inquiry Cart & Dispatch:** Persistent `localStorage` inquiry cart with schema validation, live weight, MOQ, and volume-discount calculations, plus a validated wholesale quote form with direct WhatsApp, email, Excel-ready `.csv` download, and optional Google Sheets recording (for both form submissions and direct Inquiry Cart WhatsApp orders).
+- **About Us, Quality Standards & Packaging:** Small-batch harvest-to-order philosophy, quality & cultivation standards, and standardized 50g & 100g pack formats.
+- **Logo Formation Intro & Reveal Page:** 3.0-second cropped `720×720` brand animation (`public/logo-reveal.mp4`) on `#F1EDE3` with **SHIVAYANA GREENS** popping in at 1.25s, shown as an initial session intro overlay and replayable at `/logo-reveal`.
 - **Bespoke Cultivation & Growing Process:** Dedicated sections for custom cultivation, chef applications, and the 6-step farm-to-kitchen workflow.
 - **Performance & Accessibility:** Optimized `.webp` editorial and product photography, lazy-loaded secondary routes, keyboard/Escape modal handling, and mobile-first responsive layouts verified across 320px–1920px viewports.
 
@@ -68,10 +70,10 @@ npm run test:e2e
 
 ```text
 src/
-├── components/   # Navbar, Hero, BrandStory, ProductCatalog, InquiryCart, ContactSection, Footer, etc.
+├── components/   # Navbar, Hero, BrandStory, ProductCatalog, InquiryCart, LogoIntroOverlay, Footer, etc.
 ├── data/         # Official businessInfo.ts and products.ts
 ├── hooks/        # useInquiryCart.ts (with localStorage validation)
-├── pages/        # Home, Products, ProductDetails, WholesaleInquiry (code-split)
+├── pages/        # Home, Products, ProductDetails, WholesaleInquiry, LogoReveal (code-split)
 └── utils/        # pricing.ts, validation.ts, whatsapp.ts, spreadsheet.ts
 docs/
 └── GOOGLE_SHEETS_SETUP.md
@@ -81,6 +83,7 @@ tests/
 public/
 ├── images/       # Optimized WebP editorial and product photography
 ├── brand-logo.png
+├── logo-reveal.mp4
 ├── robots.txt
 └── sitemap.xml
 ```
